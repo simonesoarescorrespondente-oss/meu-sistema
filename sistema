@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Imobiliário</title>
+
+<style>
+body { font-family: Arial; margin:0; background:#f1f5f9; }
+header { background:#0f172a; color:#fff; padding:15px; text-align:center; }
+.container { padding:20px; }
+
+.card { background:#fff; padding:15px; border-radius:10px; margin-bottom:15px; }
+button { padding:8px; margin:5px 0; width:100%; border:none; border-radius:6px; cursor:pointer; background:#2563eb; color:#fff; }
+input { padding:8px; width:100%; margin:5px 0; border-radius:6px; border:1px solid #ccc; }
+
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:15px; }
+
+.clienteCard { padding:15px; border-radius:10px; cursor:pointer; color:#fff; }
+.verde { background:#16a34a; }
+.amarelo { background:#eab308; color:#000; }
+.vermelho { background:#dc2626; }
+
+.barra { height:8px; background:#ddd; border-radius:10px; overflow:hidden; margin-top:10px; }
+.progresso { height:100%; background:#0f172a; }
+
+.pasta { padding:10px; background:#e2e8f0; margin:5px 0; cursor:pointer; border-radius:6px; }
+.doc { display:flex; justify-content:space-between; padding:5px; border-bottom:1px solid #ddd; }
+.ok { color:green; font-weight:bold; }
+</style>
+</head>
+
+<body>
+<header>🏢 Sistema Imobiliário</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Novo Cliente</h3>
+<input id="nome" placeholder="Nome do cliente">
+<button onclick="addCliente()">Cadastrar</button>
+</div>
+
+<div class="card">
+<h3>Filtro</h3>
+<input id="busca" placeholder="Buscar cliente" oninput="render()">
+<button onclick="ordenar()">Mais atrasados</button>
+<button onclick="filtrarIncompletos()">Incompletos</button>
+<button onclick="limparFiltro()">Todos</button>
+<button onclick="exportarPDF()">Exportar PDF</button>
+</div>
+
+<div class="card">
+<h3>Clientes</h3>
+<div id="lista" class="grid"></div>
+</div>
+
+<div class="card" id="detalhes" style="display:none">
+<h3 id="titulo"></h3>
+<div class="barra"><div id="barra" class="progresso"></div></div>
+
+<div class="pasta" onclick="abrirPasta('imovel')">Imóvel</div>
+<div class="pasta" onclick="abrirPasta('comprador')">Comprador</div>
+<div class="pasta" onclick="abrirPasta('vendedor')">Vendedor</div>
+<div class="pasta" onclick="abrirPasta('contrato')">Contrato</div>
+
+<div id="conteudo"></div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+let banco = JSON.parse(localStorage.getItem('banco')) || { clientes: [] };
+let atual = null;
+let filtro = null;
+
+function salvar(){ localStorage.setItem('banco', JSON.stringify(banco)); }
+
+function addCliente(){
+  if(!nome.value) return;
+</html>
